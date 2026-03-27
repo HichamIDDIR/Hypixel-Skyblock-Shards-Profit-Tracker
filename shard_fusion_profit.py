@@ -50,7 +50,7 @@ DATA_FILE  = Path(__file__).with_name("fusion-data.json")
 MIN_VOLUME = 100
 
 # How many top results to display  (set to None to show ALL profitable fusions)
-TOP_N      = 20
+TOP_N      = None
 
 # Sort results by:
 #   "profit"  -> highest coin profit first  (best raw coins per flip)
@@ -65,7 +65,7 @@ INPUT_MODE  = "buy_order"
 # How to price the OUTPUT shard you sell:
 #   "sell_order" -> place a sell order (higher revenue, but takes time to fill)
 #   "instasell"  -> sell instantly (lower revenue, immediate coins)
-OUTPUT_MODE = "instasell"
+OUTPUT_MODE = "sell_order"
 
 
 # ==============================================================

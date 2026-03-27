@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shard Fusion Profit · Hypixel SkyBlock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ─── Reset ─────────────────────────────────────────── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #090e1b;
+            --bg-surface: rgba(15, 23, 42, 0.65);
+            --bg-card: rgba(15, 23, 42, 0.82);
+            --bg-hover: rgba(30, 41, 59, 0.55);
+            --border: rgba(51, 65, 85, 0.55);
+            --border-hi: rgba(100, 116, 139, 0.42);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --accent: #a78bfa;
+            --accent-dim: rgba(167, 139, 250, 0.14);
+            --accent-bright: #c4b5fd;
+            --green: #86efac;
+            --green-dim: rgba(134, 239, 172, 0.14);
+            --fuchsia: #e879f9;
+            --fuchsia-dim: rgba(232, 121, 249, 0.12);
+            --yellow: #fbbf24;
+            --red: #f87171;
+            --r-common: #94a3b8;
+            --r-uncommon: #4ade80;
+            --r-rare: #60a5fa;
+            --r-epic: #c084fc;
+            --r-legendary: #facc15;
+            --font: 'Outfit', system-ui, sans-serif;
+            --mono: 'JetBrains Mono', 'Fira Code', monospace;
+            --r: 10px;
+            --r-sm: 6px;
+        }
+
+        html {
+            color-scheme: dark;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 15% 0%, rgba(139, 92, 246, .07) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 85% 100%, rgba(168, 85, 247, .05) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 30% at 50% 50%, rgba(99, 102, 241, .03) 0%, transparent 70%);
+        }
+
+        /* ─── Layout ─────────────────────────────────────────── */
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 16px 72px;
+        }
+
+        /* ─── Header ─────────────────────────────────────────── */
+        .header {
+            padding: 28px 0 20px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .hbrand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hicon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, rgba(167, 139, 250, .24), rgba(139, 92, 246, .14));
+            border: 1px solid rgba(167, 139, 250, .28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .htitle {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -.025em;
+        }
+
+        .hsub {
+            font-size: 11px;
+            color: var(--text-dim);
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* ─── Notice ─────────────────────────────────────────── */
+        .notice {
+            background: rgba(251, 191, 36, .08);
+            border: 1px solid rgba(251, 191, 36, .22);
+            border-radius: var(--r-sm);
+            padding: 10px 14px;
+            font-size: 12.5px;
+            color: #fcd34d;
+            display: none;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 14px;
+            line-height: 1.55;
+        }
+
+        .notice code {
+            background: rgba(251, 191, 36, .15);
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-family: var(--mono);
+            font-size: 11.5px;
+        }
+
+        /* ─── Config Panel ───────────────────────────────────── */
+        .config {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: flex-end;
+        }
+
+        .cfg-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .cfg-label {
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .tg {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            overflow: hidden;
+            height: 32px;
+        }
+
+        .tb {
+            padding: 0 13px;
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: background .13s, color .13s;
+            white-space: nowrap;
+        }
+
+        .tb:not(.active):hover {
+            background: var(--bg-hover);
+            color: var(--text);
+        }
+
+        .tb.active {
+            background: var(--accent-dim);
+            color: var(--accent-bright);
+            font-weight: 600;
+        }
+
+        .tb.active.g {
+            background: var(--green-dim);
+            color: var(--green);
+        }
+
+        .tb.active.f {
+            background: var(--fuchsia-dim);
+            color: var(--fuchsia);
+        }
+
+        .rbtn {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 18px;
+            height: 34px;
+            border-radius: var(--r-sm);
+            border: 1px solid rgba(167, 139, 250, .3);
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .13s, border-color .13s;
+            letter-spacing: .01em;
+        }
+
+        .rbtn:hover:not(:disabled) {
+            background: rgba(167, 139, 250, .22);
+            border-color: rgba(167, 139, 250, .48);
+        }
+
+        .rbtn:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .rbtn.spin svg {
+            animation: spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ─── Status Bar ─────────────────────────────────────── */
+        .sbar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 9px 15px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            min-height: 40px;
+        }
+
+        .sdot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .sdot.ok {
+            background: #4ade80;
+            box-shadow: 0 0 7px rgba(74, 222, 128, .5);
+        }
+
+        .sdot.ld {
+            background: var(--yellow);
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        .sdot.err {
+            background: var(--red);
+        }
+
+        .sdot.idle {
+            background: var(--text-dim);
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .35
+            }
+        }
+
+        .stext {
+            flex: 1;
+            color: var(--text-muted);
+        }
+
+        .stext b {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .stext .g {
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        .stext .r {
+            color: var(--red);
+        }
+
+        .sts {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--text-dim);
+            margin-left: auto;
+        }
+
+        /* ─── Results Header ─────────────────────────────────── */
+        .rh {
+            display: none;
+            /* shown via JS */
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .rh-count {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .rh-count b {
+            color: var(--text);
+        }
+
+        .fi {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 6px 12px;
+            font-family: var(--font);
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+            width: 220px;
+            transition: border-color .15s;
+        }
+
+        .fi::placeholder {
+            color: var(--text-dim);
+        }
+
+        .fi:focus {
+            border-color: rgba(167, 139, 250, .38);
+        }
+
+        /* ─── Results Grid ───────────────────────────────────── */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media(min-width:860px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(min-width:1200px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ─── Fusion Card ────────────────────────────────────── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 13px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color .15s, background .15s;
+            animation: rise .22s ease both;
+        }
+
+        .card:hover {
+            border-color: var(--border-hi);
+            background: rgba(15, 23, 42, .96);
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(5px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* stagger for first cards */
+        .card:nth-child(1) {
+            animation-delay: 0ms
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 35ms
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 70ms
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 105ms
+        }
+
+        .card:nth-child(5) {
+            animation-delay: 130ms
+        }
+
+        .card:nth-child(n+6) {
+            animation-delay: 150ms
+        }
+
+        /* card header row */
+        .ch {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .rank {
+            font-family: var(--mono);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-dim);
+            min-width: 22px;
+        }
+
+        .rbadge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .rbadge.common {
+            color: var(--r-common);
+            background: rgba(148, 163, 184, .1);
+        }
+
+        .rbadge.uncommon {
+            color: var(--r-uncommon);
+            background: rgba(74, 222, 128, .1);
+        }
+
+        .rbadge.rare {
+            color: var(--r-rare);
+            background: rgba(96, 165, 250, .1);
+        }
+
+        .rbadge.epic {
+            color: var(--r-epic);
+            background: rgba(192, 132, 252, .1);
+        }
+
+        .rbadge.legendary {
+            color: var(--r-legendary);
+            background: rgba(250, 204, 21, .1);
+        }
+
+        .vol {
+            font-size: 11px;
+            color: var(--text-dim);
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .vol.low {
+            color: var(--yellow);
+        }
+
+        /* formula row */
+        .formula {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .fs {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            min-width: 0;
+        }
+
+        .fn {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .fn.out {
+            font-size: 13.5px;
+        }
+
+        .fq {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .fsep {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* profit bar */
+        .pb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 9px;
+            border-top: 1px solid var(--border);
+        }
+
+        .pi {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .pl {
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .pv {
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .pv.pos {
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        .pct {
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .pct.hi {
+            color: #4ade80;
+        }
+
+        .pct.best {
+            color: #34d399;
+            font-weight: 600;
+        }
+
+        /* ─── State boxes ────────────────────────────────────── */
+        .sb {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-dim);
+        }
+
+        .sb .ic {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .sb .msg {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .sb .sub {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(167, 139, 250, .14);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin .75s linear infinite;
+            margin: 0 auto 14px;
+        }
+
+        /* ─── Scrollbar ──────────────────────────────────────── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, .28);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, .45);
+        }
+
+        /* ─── Arrow between cost → value ────────────────────── */
+        .arrow-sep {
+            color: var(--border-hi);
+            font-size: 16px;
+            margin: 0 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="hbrand">
+                <div class="hicon">🔮</div>
+                <div>
+                    <div class="htitle">Shard Fusion Profit</div>
+                    <div class="hsub">Hypixel SkyBlock · Live Bazaar Prices</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Notice (shown when fusion-data.json can't be fetched) -->
+        <div class="notice" id="notice">
+            ⚠️ <span id="notice-text"></span>
+        </div>
+
+        <!-- Config Panel -->
+        <div class="config">
+
+            <!-- Buy inputs -->
+            <div class="cfg-group">
+                <div class="cfg-label">Buy Inputs</div>
+                <div class="tg">
+                    <button class="tb active g" id="btn-instabuy" onclick="setInputMode('instabuy')">InstaBuy</button>
+                    <button class="tb" id="btn-buyorder" onclick="setInputMode('buy_order')">Buy Order</button>
+                </div>
+            </div>
+
+            <!-- Sell output -->
+            <div class="cfg-group">
+                <div class="cfg-label">Sell Output</div>
+                <div class="tg">
+                    <button class="tb active f" id="btn-sellorder" onclick="setOutputMode('sell_order')">Sell
+                        Order</button>
+                    <button class="tb" id="btn-instasell" onclick="setOutputMode('instasell')">InstaSell</button>
+                </div>
+            </div>
+
+            <!-- Sort -->
+            <div class="cfg-group">
+                <div class="cfg-label">Sort By</div>
+                <div class="tg">
+                    <button class="tb active" id="btn-profit" onclick="setSortBy('profit')">Coin Profit</button>
+                    <button class="tb" id="btn-percent" onclick="setSortBy('percent')">ROI %</button>
+                </div>
+            </div>
+
+            <!-- Show N -->
+            <div class="cfg-group">
+                <div class="cfg-label">Show</div>
+                <div class="tg">
+                    <button class="tb" id="btn-10" onclick="setTopN(10)">10</button>
+                    <button class="tb active" id="btn-25" onclick="setTopN(25)">25</button>
+                    <button class="tb" id="btn-50" onclick="setTopN(50)">50</button>
+                    <button class="tb" id="btn-100" onclick="setTopN(100)">100</button>
+                    <button class="tb" id="btn-all" onclick="setTopN(null)">All</button>
+                </div>
+            </div>
+
+            <!-- Refresh -->
+            <div class="cfg-group" style="margin-left:auto">
+                <div class="cfg-label">&nbsp;</div>
+                <button class="rbtn" id="rbtn" onclick="refreshPrices()">
+                    <svg id="rbtn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10" />
+                        <polyline points="1 20 1 14 7 14" />
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                    Refresh Prices
+                </button>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="sbar">
+            <div class="sdot idle" id="sdot"></div>
+            <div class="stext" id="stext">Loading fusion data…</div>
+            <div class="sts" id="sts"></div>
+        </div>
+
+        <!-- Results Header -->
+        <div class="rh" id="rh">
+            <div class="rh-count" id="rcount"></div>
+            <input class="fi" id="fi" placeholder="Filter by shard name…" oninput="renderResults()" />
+        </div>
+
+        <!-- Results Area -->
+        <div id="area">
+            <div class="sb">
+                <div class="spinner"></div>
+                <div class="msg">Loading fusion data…</div>
+                <div class="sub">Place this file next to fusion-data.json and open via a local server</div>
+            </div>
+        </div>
+
+    </div><!-- /wrap -->
+
+    <script>
+        // ─── State ────────────────────────────────────────────────────────
+        let fusionData = null;
+        let prices = {};    // internal_id → { instabuy, sell_order, volume }
+        let allResults = [];
+        let lastUpdated = null;
+
+        const MIN_VOL = 100;
+        const cfg = {
+            inputMode: 'instabuy',
+            outputMode: 'sell_order',
+            sortBy: 'profit',
+            topN: 25,
+        };
+
+        // ─── Init ─────────────────────────────────────────────────────────
+        async function init() {
+            setStatus('ld', 'Loading fusion-data.json…');
+            try {
+                const resp = await fetch('./fusion-data.json');
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                fusionData = await resp.json();
+                const ns = Object.keys(fusionData.shards).length;
+                setStatus('ld', `Loaded <b>${ns}</b> shards · Fetching Bazaar prices…`);
+                await refreshPrices();
+            } catch (e) {
+                const msg = e.message || '';
+                if (msg.toLowerCase().includes('fetch') || msg.includes('NetworkError') || msg.includes('Failed')) {
+                    showNotice(
+                        '<b>fusion-data.json not found.</b> Serve both files from a web server. Example: open a terminal in the same folder and run '
+                        + '<code>python -m http.server</code> then go to <b>http://localhost:8000</b>'
+                    );
+                    setStatus('err', '<span class="r">Could not load fusion-data.json — needs a local server</span>');
+                    showErr('fusion-data.json not found', 'Open a terminal in the folder containing both files and run:\n\npython -m http.server\n\nThen open http://localhost:8000');
+                } else {
+                    setStatus('err', `<span class="r">Load error: ${esc(msg)}</span>`);
+                    showErr('Load error', msg);
+                }
+            }
+        }
+
+        // ─── Refresh Prices ───────────────────────────────────────────────
+        async function refreshPrices() {
+            if (!fusionData) { init(); return; }
+            setStatus('ld', 'Fetching live Bazaar prices…');
+            setBusy(true);
+            try {
+                const resp = await fetch('https://api.hypixel.net/v2/skyblock/bazaar');
+                if (!resp.ok) throw new Error(`Bazaar API: HTTP ${resp.status}`);
+                const data = await resp.json();
+                prices = buildPriceMap(data.products || {});
+                lastUpdated = new Date();
+                compute();
+                renderResults();
+                setStatus('ok', statusText());
+                updateTs();
+            } catch (e) {
+                setStatus('err', `<span class="r">Bazaar fetch failed: ${esc(e.message)}</span>`);
+                showErr('Bazaar API Error', e.message
+                    + '\n\nIf you opened this file directly (file://), the browser blocks API requests.\nUse a local server: python -m http.server');
+            } finally {
+                setBusy(false);
+            }
+        }
+
+        // ─── Build Price Map ──────────────────────────────────────────────
+        function buildPriceMap(products) {
+            const map = {};
+            for (const [id, prod] of Object.entries(products)) {
+                if (!id.startsWith('SHARD_')) continue;
+                const qs = prod.quick_status || {};
+                // Hypixel naming (from the market's perspective):
+                //   buyPrice  = lowest sell order  = what YOU PAY  when insta-buying
+                //   sellPrice = highest buy order  = what YOU GET  when selling instantly
+                const instabuy = qs.buyPrice || 0;
+                const sell_order = qs.sellPrice || 0;
+                const volume = qs.sellMovingWeek || 0;
+                if (instabuy <= 0 || sell_order <= 0) continue;
+                map[id] = { instabuy, sell_order, volume };
+            }
+            return map;
+        }
+
+        // ─── Compute ──────────────────────────────────────────────────────
+        function compute() {
+            if (!fusionData || !Object.keys(prices).length) return;
+            const { shards, recipes } = fusionData;
+            const seen = new Set();
+            const out = [];
+
+            for (const [outCode, qtyMap] of Object.entries(recipes)) {
+                const outShard = shards[outCode];
+                if (!outShard) continue;
+                const outId = outShard.internal_id;
+                if (!prices[outId]) continue;
+
+                // Output price logic (matching original Python script):
+                //   sell_order mode → buyers fill your order at the lowest ask = instabuy field
+                //   instasell mode  → you sell at the highest bid              = sell_order field
+                const outPrice = cfg.outputMode === 'sell_order'
+                    ? prices[outId].instabuy
+                    : prices[outId].sell_order;
+                const outVol = prices[outId].volume;
+
+                for (const [qtyStr, pairs] of Object.entries(qtyMap)) {
+                    const outQty = parseInt(qtyStr, 10);
+                    for (const [in1Code, in2Code] of pairs) {
+                        // Canonical key — A+B == B+A
+                        const canon = [in1Code, in2Code].sort().join('|') + '>' + outCode;
+                        if (seen.has(canon)) continue;
+                        seen.add(canon);
+
+                        const s1 = shards[in1Code], s2 = shards[in2Code];
+                        if (!s1 || !s2) continue;
+                        if (!prices[s1.internal_id] || !prices[s2.internal_id]) continue;
+
+                        // Input price logic:
+                        //   instabuy mode  → pay lowest ask       = instabuy field
+                        //   buy_order mode → offer highest bid     = sell_order field
+                        const ip = cfg.inputMode === 'instabuy' ? 'instabuy' : 'sell_order';
+                        const in1Price = prices[s1.internal_id][ip];
+                        const in2Price = prices[s2.internal_id][ip];
+                        const in1Qty = s1.fuse_amount;
+                        const in2Qty = s2.fuse_amount;
+
+                        const cost = in1Qty * in1Price + in2Qty * in2Price;
+                        const value = outQty * outPrice;
+                        const profit = value - cost;
+                        if (profit <= 0) continue;
+
+                        const pct = cost > 0 ? profit / cost * 100 : 0;
+                        out.push({
+                            in1Name: s1.name, in1Qty, in1Price,
+                            in2Name: s2.name, in2Qty, in2Price,
+                            outName: outShard.name, outQty, outPrice,
+                            outRarity: outShard.rarity,
+                            outVol, cost, value, profit, pct,
+                        });
+                    }
+                }
+            }
+
+            out.sort((a, b) => cfg.sortBy === 'percent' ? b.pct - a.pct : b.profit - a.profit);
+            allResults = out;
+        }
+
+        // ─── Render ───────────────────────────────────────────────────────
+        function renderResults() {
+            const filter = (document.getElementById('fi')?.value || '').toLowerCase().trim();
+            const area = document.getElementById('area');
+            const rhEl = document.getElementById('rh');
+            const rcEl = document.getElementById('rcount');
+
+            if (!allResults.length && Object.keys(prices).length) {
+                rhEl.style.display = 'none';
+                area.innerHTML = `<div class="sb"><div class="ic">😔</div>
+      <div class="msg">No profitable fusions found at current prices.</div></div>`;
+                return;
+            }
+            if (!allResults.length) return;
+
+            let list = allResults;
+            if (filter) {
+                list = allResults.filter(r =>
+                    r.in1Name.toLowerCase().includes(filter) ||
+                    r.in2Name.toLowerCase().includes(filter) ||
+                    r.outName.toLowerCase().includes(filter)
+                );
+            }
+
+            const shown = cfg.topN ? list.slice(0, cfg.topN) : list;
+
+            rhEl.style.display = 'flex';
+            rcEl.innerHTML = `Showing <b>${shown.length}</b> of <b>${list.length.toLocaleString()}</b> profitable fusions`;
+
+            if (shown.length === 0) {
+                area.innerHTML = `<div class="sb"><div class="ic">🔍</div>
+      <div class="msg">No results for "<b>${esc(filter)}</b>"</div></div>`;
+                return;
+            }
+
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+            shown.forEach((r, i) => grid.appendChild(makeCard(r, i + 1)));
+            area.innerHTML = '';
+            area.appendChild(grid);
+        }
+
+        // ─── Make Card ────────────────────────────────────────────────────
+        function makeCard(r, rank) {
+            const el = document.createElement('div');
+            el.className = 'card';
+            const rar = r.outRarity.toLowerCase();
+            const rarLbl = rar.charAt(0).toUpperCase() + rar.slice(1);
+            const rarDot = { common: '⚪', uncommon: '🟢', rare: '🔵', epic: '🟣', legendary: '🟡' }[rar] || '⚪';
+            const lowVol = r.outVol < MIN_VOL * 2;
+
+            const pctCls = r.pct >= 200 ? 'best' : r.pct >= 50 ? 'hi' : '';
+
+            el.innerHTML = `
+    <div class="ch">
+      <span class="rank">#${rank}</span>
+      <span class="rbadge ${rar}">${rarDot} ${rarLbl}</span>
+      <span class="vol${lowVol ? ' low' : ''}" title="${lowVol ? 'Low volume — price may be unreliable' : 'Weekly sell volume'}">
+        ${lowVol ? '⚠ ' : ''}${fmt(r.outVol)}/wk
+      </span>
+    </div>
+
+    <div class="formula">
+      <div class="fs">
+        <div class="fn">${esc(r.in1Name)}</div>
+        <div class="fq">${r.in1Qty}× &nbsp;@ ${fmt(r.in1Price)}</div>
+      </div>
+      <div class="fsep">+</div>
+      <div class="fs">
+        <div class="fn">${esc(r.in2Name)}</div>
+        <div class="fq">${r.in2Qty}× &nbsp;@ ${fmt(r.in2Price)}</div>
+      </div>
+      <div class="fsep" style="font-size:17px">→</div>
+      <div class="fs">
+        <div class="fn out" style="color:var(--r-${rar})">${esc(r.outName)}</div>
+        <div class="fq">${r.outQty}× &nbsp;@ ${fmt(r.outPrice)}</div>
+      </div>
+    </div>
+
+    <div class="pb">
+      <div class="pi">
+        <div class="pl">Cost</div>
+        <div class="pv">${fmt(r.cost)}</div>
+      </div>
+      <div class="arrow-sep">→</div>
+      <div class="pi">
+        <div class="pl">Value</div>
+        <div class="pv">${fmt(r.value)}</div>
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:7px">
+        <div class="pi" style="text-align:right">
+          <div class="pl">Profit</div>
+          <div class="pv pos">+${fmt(r.profit)}</div>
+        </div>
+        <div class="pct ${pctCls}">(+${r.pct.toFixed(1)}%)</div>
+      </div>
+    </div>
+  `;
+            return el;
+        }
+
+        // ─── Formatting ───────────────────────────────────────────────────
+        function fmt(n) {
+            const a = Math.abs(n);
+            if (a >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+            if (a >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+            if (a >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+            return Math.round(n).toLocaleString();
+        }
+        function esc(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // ─── Status / UI helpers ──────────────────────────────────────────
+        function setStatus(type, html) {
+            document.getElementById('sdot').className = `sdot ${type}`;
+            document.getElementById('stext').innerHTML = html;
+        }
+        function statusText() {
+            const pc = Object.keys(prices).length;
+            const pf = allResults.length;
+            return `<b>${pc}</b> shards priced &nbsp;·&nbsp; <span class="g">${pf.toLocaleString()}</span> profitable fusions found`;
+        }
+        function updateTs() {
+            if (!lastUpdated) return;
+            document.getElementById('sts').textContent = 'Updated ' + lastUpdated.toLocaleTimeString();
+        }
+        function setBusy(on) {
+            const b = document.getElementById('rbtn');
+            b.disabled = on;
+            document.getElementById('rbtn-icon').parentElement.classList.toggle('spin', on);
+            // Simpler: toggle spin on the button itself
+            if (on) b.querySelector('svg').style.animation = 'spin .8s linear infinite';
+            else b.querySelector('svg').style.animation = '';
+        }
+        function showErr(title, msg) {
+            document.getElementById('area').innerHTML = `<div class="sb">
+    <div class="ic">❌</div>
+    <div class="msg">${esc(title)}</div>
+    <div class="sub" style="white-space:pre-wrap">${esc(msg)}</div>
+  </div>`;
+        }
+        function showNotice(html) {
+            const el = document.getElementById('notice');
+            document.getElementById('notice-text').innerHTML = html;
+            el.style.display = 'flex';
+        }
+
+        // ─── Config Setters ───────────────────────────────────────────────
+        function setInputMode(mode) {
+            cfg.inputMode = mode;
+            const ib = document.getElementById('btn-instabuy');
+            const bo = document.getElementById('btn-buyorder');
+            ib.className = 'tb' + (mode === 'instabuy' ? ' active g' : '');
+            bo.className = 'tb' + (mode === 'buy_order' ? ' active g' : '');
+            recompute();
+        }
+        function setOutputMode(mode) {
+            cfg.outputMode = mode;
+            const so = document.getElementById('btn-sellorder');
+            const is = document.getElementById('btn-instasell');
+            so.className = 'tb' + (mode === 'sell_order' ? ' active f' : '');
+            is.className = 'tb' + (mode === 'instasell' ? ' active f' : '');
+            recompute();
+        }
+        function setSortBy(sort) {
+            cfg.sortBy = sort;
+            document.getElementById('btn-profit').className = 'tb' + (sort === 'profit' ? ' active' : '');
+            document.getElementById('btn-percent').className = 'tb' + (sort === 'percent' ? ' active' : '');
+            recompute();
+        }
+        function setTopN(n) {
+            cfg.topN = n;
+            ['10', '25', '50', '100'].forEach(k => {
+                document.getElementById(`btn-${k}`).className = 'tb' + (n === parseInt(k) ? ' active' : '');
+            });
+            document.getElementById('btn-all').className = 'tb' + (n === null ? ' active' : '');
+            renderResults();
+        }
+        function recompute() {
+            if (!fusionData || !Object.keys(prices).length) return;
+            compute();
+            renderResults();
+            setStatus('ok', statusText());
+        }
+
+        // ─── Boot ─────────────────────────────────────────────────────────
+        init();
+    </script>
+</body>
+
+</html>
